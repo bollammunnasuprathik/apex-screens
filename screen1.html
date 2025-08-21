@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta charset="utf-8"/>
+<title>AI Services Admin</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B600%3B700&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #0d7ff2;
+        --background-color: #f7f9fc;
+        --card-background-color: #ffffff;
+        --text-primary: #1a202c;
+        --text-secondary: #4a5568;
+        --border-color: #e2e8f0;
+        --sidebar-bg: #111827;
+        --sidebar-link-text: #9ca3af;
+        --sidebar-link-hover-text: #ffffff;
+        --sidebar-link-hover-bg: #1f2937;
+        --sidebar-link-active-bg: #0d7ff2;
+        --sidebar-link-active-text: #ffffff;
+      }
+      body {
+        font-family: 'Inter', 'Noto Sans', sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-primary);
+      }
+      .form-select {
+        @apply w-full rounded-md border-[var(--border-color)] bg-[var(--card-background-color)] text-base text-[var(--text-primary)] focus:border-[var(--primary-color)] focus:ring focus:ring-[var(--primary-color)] focus:ring-opacity-50;
+      }
+      .btn-primary {
+        @apply flex items-center justify-center rounded-md bg-[var(--primary-color)] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-opacity-90 focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:ring-offset-2 transition-all duration-200;
+      }
+      .card {
+        @apply bg-[var(--card-background-color)] rounded-lg shadow-sm border border-[var(--border-color)] p-6;
+      }
+      .sidebar-link {
+        @apply flex items-center gap-3 rounded-lg px-3 py-2 text-[var(--sidebar-link-text)] transition-all hover:bg-[var(--sidebar-link-hover-bg)] hover:text-[var(--sidebar-link-hover-text)];
+      }
+      .sidebar-link.active {
+        @apply bg-[var(--sidebar-link-active-bg)] text-[var(--sidebar-link-active-text)];
+      }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="flex min-h-screen">
+<aside class="fixed inset-y-0 left-0 z-20 flex h-full w-64 flex-col border-r border-[var(--border-color)] bg-[var(--sidebar-bg)]">
+<div class="flex h-16 shrink-0 items-center border-b border-gray-800 px-6">
+<svg class="h-8 w-8 text-[var(--primary-color)]" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.263 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M10.4485 13.8519C10.4749 13.9271 10.6203 14.246 11.379 14.7361C12.298 15.3298 13.7492 15.9145 15.6717 16.3735C18.0007 16.9296 20.8712 17.2655 24 17.2655C27.1288 17.2655 29.9993 16.9296 32.3283 16.3735C34.2508 15.9145 35.702 15.3298 36.621 14.7361C37.3796 14.246 37.5251 13.9271 37.5515 13.8519C37.5287 13.7876 37.4333 13.5973 37.0635 13.2931C36.5266 12.8516 35.6288 12.3647 34.343 11.9175C31.79 11.0295 28.1333 10.4437 24 10.4437C19.8667 10.4437 16.2099 11.0295 13.657 11.9175C12.3712 12.3647 11.4734 12.8516 10.9365 13.2931C10.5667 13.5973 10.4713 13.7876 10.4485 13.8519ZM37.5563 18.7877C36.3176 19.3925 34.8502 19.8839 33.2571 20.2642C30.5836 20.9025 27.3973 21.2655 24 21.2655C20.6027 21.2655 17.4164 20.9025 14.7429 20.2642C13.1498 19.8839 11.6824 19.3925 10.4436 18.7877V34.1275C10.4515 34.1545 10.5427 34.4867 11.379 35.027C12.298 35.6207 13.7492 36.2054 15.6717 36.6644C18.0007 37.2205 20.8712 37.5564 24 37.5564C27.1288 37.5564 29.9993 37.2205 32.3283 36.6644C34.2508 36.2054 35.702 35.6207 36.621 35.027C37.4573 34.4867 37.5485 34.1546 37.5563 34.1275V18.7877ZM41.5563 13.8546V34.1455C41.5563 36.1078 40.158 37.5042 38.7915 38.3869C37.3498 39.3182 35.4192 40.0389 33.2571 40.5551C30.5836 41.1934 27.3973 41.5564 24 41.5564C20.6027 41.5564 17.4164 41.1934 14.7429 40.5551C12.5808 40.0389 10.6502 39.3182 9.20848 38.3869C7.84205 37.5042 6.44365 36.1078 6.44365 34.1455L6.44365 13.8546C6.44365 12.2684 7.37223 11.0454 8.39581 10.2036C9.43325 9.3505 10.8137 8.67141 12.343 8.13948C15.4203 7.06909 19.5418 6.44366 24 6.44366C28.4582 6.44366 32.5797 7.06909 35.657 8.13948C37.1863 8.67141 38.5667 9.3505 39.6042 10.2036C40.6278 11.0454 41.5563 12.2684 41.5563 13.8546Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+<span class="ml-2 text-lg font-semibold text-white">AI Services</span>
+</div>
+<nav class="flex-1 overflow-y-auto p-4">
+<ul class="space-y-2">
+<li>
+<a class="sidebar-link active" href="screen1.html">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+</svg>
+<span class="text-sm font-medium">Dashboard (Change LLM)</span>
+</a>
+</li>
+<li>
+<a class="sidebar-link" href="screen2.html">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+<span class="text-sm font-medium">Change Icon</span>
+</a>
+</li>
+<li>
+<a class="sidebar-link" href="screen3.html">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3v18h18"></path>
+<path d="M18.7 8.3a2.4 2.4 0 0 0-3.4 0L12 11.6l-2.3-2.3a2.4 2.4 0 0 0-3.4 0L3 12.6"></path>
+</svg>
+<span class="text-sm font-medium">Analysis Dashboard</span>
+</a>
+</li>
+<li>
+<a class="sidebar-link" href="screen4.html">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line points="16 13 8 13"></line>
+<line points="16 17 8 17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span class="text-sm font-medium">SOPs</span>
+</a>
+</li>
+<li>
+<a class="sidebar-link" href="screen5.html">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+</svg>
+<span class="text-sm font-medium">Guardrails</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<div class="flex flex-1 flex-col pl-64">
+<header class="sticky top-0 z-10 flex h-16 w-full items-center justify-between border-b border-[var(--border-color)] bg-[var(--card-background-color)]/80 px-6 backdrop-blur-md">
+<h1 class="text-xl font-semibold text-[var(--text-primary)]">AI Service Dashboard</h1>
+<button class="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line points="21 12 9 12"></line>
+</svg>
+<span>Logout</span>
+</button>
+</header>
+<main class="flex-grow">
+<div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<div class="mb-8">
+<h1 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]">Model and Region</h1>
+<p class="mt-1 text-base text-[var(--text-secondary)]">Configure Large Language Model (LLM) settings for different environments.</p>
+</div>
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+<div class="card space-y-6">
+<h2 class="text-xl font-semibold text-[var(--text-primary)]">Development Environment</h2>
+<div>
+<label class="block text-sm font-medium text-[var(--text-secondary)]" for="dev-model">LLM Model</label>
+<select class="form-select mt-1" id="dev-model" name="dev-model">
+<option>GROK</option>
+<option>LLama</option>
+<option>Cohere</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-[var(--text-secondary)]" for="dev-region">Region</label>
+<select class="form-select mt-1" id="dev-region" name="dev-region">
+<option>Dubai</option>
+<option>US</option>
+<option>Germany</option>
+</select>
+</div>
+</div>
+<div class="card space-y-6">
+<h2 class="text-xl font-semibold text-[var(--text-primary)]">Production Environment</h2>
+<div>
+<label class="block text-sm font-medium text-[var(--text-secondary)]" for="prod-model">LLM Model</label>
+<select class="form-select mt-1" id="prod-model" name="prod-model">
+<option>GROK</option>
+<option>LLama</option>
+<option selected="">Cohere</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-[var(--text-secondary)]" for="prod-region">Region</label>
+<select class="form-select mt-1" id="prod-region" name="prod-region">
+<option>Dubai</option>
+<option selected="">US</option>
+<option>Germany</option>
+</select>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="btn-primary" type="submit">Save Changes</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body></html>

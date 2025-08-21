@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B600%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>AI Service Dashboard</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #0d7ff2;
+            --background-light: #ffffff;
+            --background-muted: #f9fafb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-light)]" style='font-family: Inter, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-1">
+<aside class="flex w-64 flex-col border-r border-solid border-[var(--border-color)] bg-[var(--background-muted)] p-6">
+<div class="flex items-center gap-3 text-[var(--text-primary)] mb-8">
+<div class="size-8 text-[var(--primary)]">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M39.5563 34.1455V13.8546C39.5563 15.708 36.8773 17.3437 32.7927 18.3189C30.2914 18.916 27.263 19.2655 24 19.2655C20.737 19.2655 17.7086 18.916 15.2073 18.3189C11.1227 17.3437 8.44365 15.708 8.44365 13.8546V34.1455C8.44365 35.9988 11.1227 37.6346 15.2073 38.6098C17.7086 39.2069 20.737 39.5564 24 39.5564C27.263 39.5564 30.2914 39.2069 32.7927 38.6098C36.8773 37.6346 39.5563 35.9988 39.5563 34.1455Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M10.4485 13.8519C10.4749 13.9271 10.6203 14.246 11.379 14.7361C12.298 15.3298 13.7492 15.9145 15.6717 16.3735C18.0007 16.9296 20.8712 17.2655 24 17.2655C27.1288 17.2655 29.9993 16.9296 32.3283 16.3735C34.2508 15.9145 35.702 15.3298 36.621 14.7361C37.3796 14.246 37.5251 13.9271 37.5515 13.8519C37.5287 13.7876 37.4333 13.5973 37.0635 13.2931C36.5266 12.8516 35.6288 12.3647 34.343 11.9175C31.79 11.0295 28.1333 10.4437 24 10.4437C19.8667 10.4437 16.2099 11.0295 13.657 11.9175C12.3712 12.3647 11.4734 12.8516 10.9365 13.2931C10.5667 13.5973 10.4713 13.7876 10.4485 13.8519ZM37.5563 18.7877C36.3176 19.3925 34.8502 19.8839 33.2571 20.2642C30.5836 20.9025 27.3973 21.2655 24 21.2655C20.6027 21.2655 17.4164 20.9025 14.7429 20.2642C13.1498 19.8839 11.6824 19.3925 10.4436 18.7877V34.1275C10.4515 34.1545 10.5427 34.4867 11.379 35.027C12.298 35.6207 13.7492 36.2054 15.6717 36.6644C18.0007 37.2205 20.8712 37.5564 24 37.5564C27.1288 37.5564 29.9993 37.2205 32.3283 36.6644C34.2508 36.2054 35.702 35.6207 36.621 35.027C37.4573 34.4867 37.5485 34.1546 37.5563 34.1275V18.7877ZM41.5563 13.8546V34.1455C41.5563 36.1078 40.158 37.5042 38.7915 38.3869C37.3498 39.3182 35.4192 40.0389 33.2571 40.5551C30.5836 41.1934 27.3973 41.5564 24 41.5564C20.6027 41.5564 17.4164 41.1934 14.7429 40.5551C12.5808 40.0389 10.6502 39.3182 9.20848 38.3869C7.84205 37.5042 6.44365 36.1078 6.44365 34.1455L6.44365 13.8546C6.44365 12.2684 7.37223 11.0454 8.39581 10.2036C9.43325 9.3505 10.8137 8.67141 12.343 8.13948C15.4203 7.06909 19.5418 6.44366 24 6.44366C28.4582 6.44366 32.5797 7.06909 35.657 8.13948C37.1863 8.67141 38.5667 9.3505 39.6042 10.2036C40.6278 11.0454 41.5563 12.2684 41.5563 13.8546Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold tracking-tight">AI Services</h1>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 rounded-md px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--background-light)] hover:text-[var(--text-primary)]" href="screen1.html">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 20v-6M6 20v-10M18 20V4"></path>
+</svg>
+<span>Dashboard (Change LLM)</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--background-light)] hover:text-[var(--text-primary)]" href="screen2.html">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<circle cx="12" cy="12" r="10"></circle> <path d="m14.31 8-6.62 6.62"></path> <path d="m14.31 15.69-6.62-6.62"></path>
+</svg>
+<span>Change Icon</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--background-light)] hover:text-[var(--text-primary)]" href="screen3.html">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M2.5 2v6h6"></path>
+<path d="M21.5 22v-6h-6"></path>
+<path d="M8.5 2.5c4.42 0 8 3.58 8 8"></path>
+<path d="M15.5 21.5c-4.42 0-8-3.58-8-8"></path>
+</svg>
+<span>Analysis Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-md bg-[var(--primary)]/10 px-3 py-2 text-[var(--primary)] transition-colors" href="screen4.html">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+</svg>
+<span>SOPs</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--background-light)] hover:text-[var(--text-primary)]" href="screen5.html">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<shield class="lucide lucide-shield"></shield>
+<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+</svg>
+<span>Guardrails</span>
+</a>
+</nav>
+</aside>
+<div class="flex flex-1 flex-col">
+<header class="flex h-16 items-center justify-between whitespace-nowrap border-b border-solid border-[var(--border-color)] bg-[var(--background-light)] px-6 lg:px-10">
+<h1 class="text-xl font-semibold text-[var(--text-primary)]">AI Service Dashboard</h1>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--background-muted)] hover:text-[var(--text-primary)]">
+<svg class="h-5 w-5" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+<polyline points="16 17 21 12 16 7"></polyline>
+<line x1="21" x2="9" y1="12" y2="12"></line>
+</svg>
+<span>Logout</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 justify-center bg-[var(--background-muted)] py-8 lg:py-12">
+<div class="layout-content-container flex w-full max-w-4xl flex-col gap-8 px-4 sm:px-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">Standard Operating Procedures</h1>
+<p class="text-lg text-[var(--text-secondary)]">A comprehensive guide to managing and maintaining our AI services.</p>
+</div>
+<div class="prose prose-lg max-w-none text-[var(--text-secondary)] prose-headings:font-semibold prose-headings:text-[var(--text-primary)]">
+<h2 id="overview">Overview</h2>
+<p> These standard operating procedures (SOPs) provide a comprehensive guide to the processes and protocols for managing and maintaining our AI services. Adherence to these SOPs ensures consistency, efficiency, and quality in our operations. This document covers various aspects, including data handling, model training, deployment, monitoring, and troubleshooting. Each section outlines the steps, responsibilities, and best practices to follow. Regular review and updates of these SOPs are essential to adapt to evolving technologies and operational needs. </p>
+<h2 id="data-handling">Data Handling</h2>
+<p> Data handling is a critical aspect of our AI services. This section outlines the procedures for data collection, storage, processing, and security. Proper data handling ensures the integrity and confidentiality of the data used in our AI models. It also includes guidelines for data quality checks, preprocessing, and compliance with relevant data protection regulations. </p>
+<h2 id="model-training">Model Training</h2>
+<p> Model training involves the process of developing and refining AI models using the collected data. This section details the steps for selecting appropriate algorithms, setting hyperparameters, training the models, and evaluating their performance. It also covers best practices for model validation, cross-validation, and ensuring the models generalize well to new data. </p>
+<h2 id="deployment">Deployment</h2>
+<p> Deployment is the process of making the trained AI models available for use. This section describes the steps for deploying models to production environments, including setting up the necessary infrastructure, configuring APIs, and ensuring scalability and reliability. It also covers procedures for version control and rollback in case of issues. </p>
+<h2 id="monitoring">Monitoring</h2>
+<p> Monitoring is essential to ensure the ongoing performance and reliability of deployed AI models. This section outlines the procedures for tracking key metrics, setting up alerts for performance degradation, and regularly reviewing model behavior. It also includes guidelines for identifying and addressing issues such as model drift and data anomalies. </p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p> Troubleshooting involves identifying and resolving issues that may arise during the operation of AI services. This section provides guidance on common problems, diagnostic steps, and escalation procedures. It also includes best practices for documenting issues and their resolutions to improve future troubleshooting efforts. </p>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+
+</body></html>
